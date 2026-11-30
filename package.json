@@ -1,0 +1,55 @@
+{
+  "name": "@ghogiel/dsh-cot-steer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mid-thought CoT steering plugin for DeepSeek Harness: interrupts active reasoning streams in llm/stream and resumes seamlessly via DSH-native ctx.llm.stream() re-entry (~99.8% Prefix Cache) or DeepSeek /beta prefix continuation.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lcxie9710-lang/dsh-cot-steer.git"
+  },
+  "homepage": "https://github.com/lcxie9710-lang/dsh-cot-steer#readme",
+  "bugs": {
+    "url": "https://github.com/lcxie9710-lang/dsh-cot-steer/issues"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./config": "./src/config.js",
+    "./wire": "./src/wire.js",
+    "./steering-stream": "./src/steering-stream.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/**/*.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node tests/unit.test.mjs && node tests/client.test.mjs",
+    "test:live": "node tests/live.e2e.mjs"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "steering",
+    "cot",
+    "reasoning",
+    "prefix-completion"
+  ]
+}

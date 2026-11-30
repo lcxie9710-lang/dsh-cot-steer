@@ -1,0 +1,15 @@
+# dsh-cot-steer bundle patch: registers the mid-thought CoT steering middleware
+# on the host plane so `llm/stream` waterfall and `agent/inbox/inserted` hooks
+# are active across sessions.
+
+- insert:
+    - id: cot-steer
+      name: '@ghogiel/dsh-cot-steer'
+      config:
+        mode: auto
+        providers:
+          - deepseek-official
+          - deepseek
+        minReasoningChars: 16
+        maxSteersPerStep: 5
+        fallbackOnBetaError: true
